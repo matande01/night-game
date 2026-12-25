@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>לילה לבן</title>
+<meta name="description" content="עוד חרדה לאוסף: להחזיק מעמד מ-23:00 עד 06:00 מול כל היצורים.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1c1740">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="לילה לבן">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--bg:#3b2f7d;--hot:#ff7a3d}
+#xpb{position:relative;height:22px;border:4px solid var(--ink);border-radius:13px;background:#140f2e;overflow:hidden}#xp{display:block;height:100%;width:0;background:linear-gradient(270deg,#6ee7d0,#22b8a6)}#xpb span{position:absolute;inset:0;color:#fff;font-weight:700;font-size:13px;line-height:14px;text-align:center;text-shadow:0 1px 2px #000}
+#top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;margin-top:7px}#clock{font-size:36px;text-align:center;font-variant-numeric:tabular-nums}#stats{justify-self:end;text-align:end;color:#fff;font-weight:700;font-size:15px;line-height:1.45;text-shadow:0 1px 3px #000}
+#bag{position:absolute;inset-inline-start:12px;top:calc(var(--top) + 98px);display:flex;gap:4px}#bag ul,#build ul{display:grid;gap:4px;align-content:start}#bag li,#build li{position:relative;width:38px;height:38px;border-radius:11px;background:#fff4dad9;border:3px solid var(--ink)}#bag .s,#build .s{background:var(--yel)}#bag canvas,#build canvas{width:32px;height:32px;display:block}#bag b,#build b{position:absolute;bottom:-6px;left:-5px;background:var(--ink);color:#fff;border-radius:7px;font-size:13px;line-height:15px;padding:0 4px;font-weight:700}
+#build{margin:10px 0 14px}#build ul{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:9px}#build li{width:46px;height:46px}#build canvas{width:40px;height:40px}
+#boss{position:absolute;left:14px;width:min(calc(100% - 122px),420px);top:calc(var(--top) + 92px);opacity:0;color:#fff;text-align:center;font-weight:900;font-size:15px;text-shadow:0 1px 3px #000}#boss.on{opacity:1}#boss div{height:15px;border:4px solid var(--ink);border-radius:9px;background:#2b1a22;overflow:hidden}#bosshp{display:block;height:100%;background:#ef4444}
+#hint{position:absolute;bottom:20%;left:0;right:0;width:fit-content;max-width:86%;margin:auto;background:#1a1014e0;color:#fff;border-radius:18px;padding:12px 20px;font-weight:700;font-size:18px;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}#hint.on{opacity:1}
+#talk{bottom:calc(var(--bot) + 14px)}#toast{top:calc(var(--top) + 120px);z-index:6}
+#nights button[aria-pressed=true]{background:var(--yel)}#nights :disabled{background:#8d85bd;color:#2a2450}
+#level{justify-content:center;gap:12px;background:#120d33d9}#lvt{font-size:46px}#cards{display:grid;gap:10px;width:100%;max-width:390px}
+.up{display:flex;align-items:center;gap:11px;width:100%;text-align:right;border-radius:22px;padding:9px 12px;box-shadow:0 6px 0 #0008;animation:in .22s both}.up:active{transform:scale(.97)}li:nth-child(2) .up{animation-delay:.05s}li:nth-child(3) .up{animation-delay:.1s}@keyframes in{from{opacity:0;transform:translateY(26px)}}
+.up>canvas{width:72px;height:72px;flex:none}.up span{flex:1}.up b{display:block;font-weight:900;font-size:20px;line-height:1.15}.up em{font-style:normal;font-size:13px;background:var(--hot);color:#fff;border-radius:8px;padding:1px 7px;vertical-align:2px}.up small{display:block;font-size:15px;line-height:1.3}.up .pair{display:flex;align-items:center;gap:4px;font-size:13px;color:#6b4a86;font-weight:700;margin-top:3px}.pair canvas{width:23px;height:23px}.sup{background:var(--yel)}.pips .n{background:#ffd23f}
+#got{display:grid;gap:9px;margin:13px 0;text-align:right}#got .row{background:#fff}
+#overpic{width:84px;height:84px;display:block;margin:0 auto -4px}.facts .coin{font-size:19px}
+#beasts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#beasts li{background:var(--cream);border:4px solid var(--ink);border-radius:17px;padding:4px 2px 7px;text-align:center;line-height:1.15}#beasts canvas{width:62px;height:62px;display:block;margin:auto}#beasts b{display:block;font-size:13.5px}#beasts small{font-size:13px}#beasts .no{background:#8d85bd}#combos{display:grid;gap:9px}
+@media(prefers-reduced-motion:reduce){.up{animation:none}}
+@media(max-height:640px){#lvt{font-size:34px}.up>canvas{width:58px;height:58px}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="משחק הישרדות: גוררים אצבע כדי ללכת, הנשקים יורים לבד"></canvas>
+<div id="hud"><div id="xpb"><i id="xp"></i><span>רמה <b id="lv">1</b></span></div><div id="top"><button id="pauseb" class="sq" aria-label="הפסקה"><svg viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="1.5"/><rect x="12" y="2" width="5" height="16" rx="1.5"/></svg></button><div id="clock" class="stroke" dir="ltr">23:00</div><div id="stats"><div><span id="kills">0</span> יצורים</div><div class="coin"><span id="coins">0</span></div></div></div><div id="bag"></div><div id="boss"><span id="bossn"></span><div><i id="bosshp"></i></div></div></div>
+<div id="hint">גוררים אצבע כדי ללכת.<br>הנשקים עובדים לבד. אוספים אבנים כדי להשתדרג.</div>
+<div id="menu" class="ov"><header><span class="tag">עוד חרדה לאוסף</span><h1>לילה<br>לבן</h1><p id="record" class="sub"></p></header><div class="btns"><div class="three" id="nights"></div><button class="btn" id="go">להישאר ער</button><div class="two"><button class="btn alt" id="shopb">שדרוגים<small id="shopn"></small></button><button class="btn alt" id="bookb">ספר היצורים<small id="bookn"></small></button></div></div></div>
+<div id="level" class="ov"><h2 id="lvt" class="stroke"></h2><ul id="cards"></ul><button id="reroll" class="btn alt" style="padding-inline:22px"></button></div>
+<div id="chest" class="ov dim"><div class="card"><h2>מצאת ארגז!</h2><ul id="got"></ul><div class="btns"><button class="btn" id="chestok">לקחת הכול</button></div></div></div>
+<div id="over" class="ov dim"><div class="card"><h2 id="overt"></h2><canvas id="overpic" width="200" height="200"></canvas><div id="final" class="big" dir="ltr"></div><p id="facts" class="facts"></p><p id="overbest" style="font-weight:900;color:#c2410c"></p><ul class="mis" id="dmg"></ul><div class="btns"><button class="btn gold" id="stay">להישאר ער עוד<small>בלי סוף, עד שנגמרים העצבים</small></button><button class="btn" id="again">עוד לילה</button><div class="two"><button class="btn alt" id="copy">העתקת תוצאה</button><button class="btn alt" id="home">לתפריט</button></div><div id="copybox" hidden></div></div></div></div>
+<div id="pause" class="ov dim"><div class="card"><h2>הפסקה</h2><p id="left"></p><div class="tog"><button id="t-music">מוזיקה</button><button id="t-voice">קולות</button><button id="t-sfx">אפקטים</button></div><div id="build"></div><div class="btns"><button class="btn" id="resume">ממשיכים</button><div class="two"><button class="btn alt" id="restart">מהתחלה</button><button class="btn alt" id="quit">לתפריט</button></div></div></div></div>
+<div id="shop" class="ov page"><div class="head"><h2>שדרוגים</h2><span class="coin" style="font-size:21px"><span id="purse"></span></span><button id="shopx">חזרה</button></div><div class="scroll"><h3>מי לא ישן הלילה</h3><div class="shop" id="heroes"></div><h3>נשאר לתמיד</h3><ul id="metas" style="display:grid;gap:9px"></ul></div></div>
+<div id="book" class="ov page"><div class="head"><h2>ספר היצורים</h2><button id="bookx">חזרה</button></div><div class="scroll"><ul id="beasts"></ul><h3>שילובים סודיים</h3><ul id="combos"></ul></div></div>
+<div id="talk"><canvas id="face" width="120" height="120"></canvas><div><div id="who"></div><div id="said"></div></div></div>
+<div id="toast" role="status"></div>
+</div>
+<script src="clips.js"></script><script src="art.js"></script><script src="core.js"></script><script src="things.js"></script><script src="game.js"></script>
+</body>
+</html>
